@@ -82,9 +82,8 @@ class PeakRefreshRateSwitchPreference :
 
     override fun getAvailabilityStability() = Stability.STABLE_UNTIL_APK_UPDATE
 
-    override fun isAvailable(context: Context) =
-        context.resources.getBoolean(R.bool.config_show_smooth_display) &&
-            context.peakRefreshRate > DEFAULT_REFRESH_RATE
+    // Replaced by RefreshRateSettings selector page (keeps DisplayScreen Catalyst graph intact)
+    override fun isAvailable(context: Context) = false
 
     override fun getSummary(context: Context): CharSequence? =
         context.getString(R.string.peak_refresh_rate_summary, context.peakRefreshRate.roundToInt())

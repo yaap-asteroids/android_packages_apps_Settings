@@ -319,6 +319,10 @@ public class Settings extends SettingsActivity {
         /* empty */
     }
 
+    public static class RefreshRateSettingsActivity extends SettingsActivity {
+        /* empty */
+    }
+
     public static class MyDeviceInfoActivity extends SettingsActivity {
         /* empty */
     }
