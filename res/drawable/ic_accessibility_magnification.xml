@@ -1,0 +1,36 @@
+<!--
+  Copyright 2021 The Android Open Source Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+  -->
+
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <com.android.settingslib.widget.AdaptiveIconShapeDrawable
+            android:width="@dimen/accessibility_icon_size"
+            android:height="@dimen/accessibility_icon_size"
+            android:color="@color/accessibility_magnification_background"/>
+    </item>
+    <item android:gravity="center">
+        <vector
+            android:width="@dimen/accessibility_icon_foreground_size"
+            android:height="@dimen/accessibility_icon_foreground_size"
+            android:viewportWidth="24"
+            android:viewportHeight="24">
+            <path
+                android:fillColor="#ffffff"
+                android:fillType="evenOdd"
+                android:pathData="M22.1031 20.4129L15.6031 13.9129C16.4767 12.6992 17.0098 11.2358 17.0098 9.6363C17.0098 5.564 13.7088 2.263 9.6363 2.263C5.564 2.263 2.263 5.564 2.263 9.6363C2.263 13.7088 5.564 17.0098 9.6363 17.0098C11.2358 17.0098 12.6992 16.4767 13.9129 15.6031L20.4129 22.1031L22.1031 20.4129ZM9.6363 14.7411C6.8118 14.7411 4.5317 12.4609 4.5317 9.6363C4.5317 6.8118 6.8118 4.5317 9.6363 4.5317C12.4609 4.5317 14.7411 6.8118 14.7411 9.6363C14.7411 12.4609 12.4609 14.7411 9.6363 14.7411ZM13.0396 8.502H10.7707V6.2332H8.502V8.502H6.2332V10.7707H8.502V13.0396H10.7707V10.7707H13.0396V8.502Z" />
+        </vector>
+    </item>
+</layer-list>

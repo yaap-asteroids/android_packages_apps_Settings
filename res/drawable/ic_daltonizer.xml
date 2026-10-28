@@ -1,0 +1,36 @@
+<!--
+    Copyright 2021 The Android Open Source Project
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+         http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+-->
+
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+<item>
+    <com.android.settingslib.widget.AdaptiveIconShapeDrawable
+        android:width="@dimen/accessibility_icon_size"
+        android:height="@dimen/accessibility_icon_size"
+        android:color="@color/accessibility_daltonizer_background"/>
+</item>
+<item android:gravity="center">
+    <vector
+        android:width="@dimen/accessibility_icon_foreground_size"
+        android:height="@dimen/accessibility_icon_foreground_size"
+        android:viewportWidth="24"
+        android:viewportHeight="24">
+        <path
+            android:fillColor="#ffffff"
+            android:fillType="evenOdd"
+            android:pathData="M17.0921 2.6742C17.2982 2.4781 17.5562 2.375 17.8242 2.375C18.0821 2.375 18.3399 2.4781 18.5462 2.6742L20.9593 5.0872C21.3614 5.4894 21.3614 6.1392 20.949 6.5515L17.7315 9.769L19.7115 11.749L18.2575 13.2031L16.793 11.7388L7.5943 20.9375H2.6959V16.039L11.8946 6.8403L10.4302 5.376L11.8842 3.9219L13.8746 5.8917L17.0921 2.6742ZM4.7584 18.8751H6.7384L15.0502 10.5632L13.0702 8.5832L4.7584 16.8951V18.8751Z" />
+    </vector>
+</item>
+</layer-list>

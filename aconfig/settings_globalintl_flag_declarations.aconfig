@@ -1,0 +1,16 @@
+package: "com.android.settings.flags"
+container: "system_ext"
+
+flag {
+    name: "regional_preferences_api_enabled"
+    namespace: "globalintl"
+    description: "Feature flag for regional preferences APIs"
+    bug: "370379000"
+}
+
+flag {
+    name: "owl_v2_enabled"
+    namespace: "globalintl"
+    description: "Feature flag for online wipe in Settings factory reset flow"
+    bug: "465259644"
+}

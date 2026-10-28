@@ -1,0 +1,20 @@
+package {
+    default_team: "trendy_team_android_settings_app",
+}
+
+android_library {
+    name: "Settings-testutils2",
+    srcs: [
+        "src/**/*.kt",
+    ],
+    libs: [
+        "BiometricsSharedLib",
+        "Settings-core",
+        "SettingsLibPreference-testutils",
+        "flag-junit",
+    ],
+    static_libs: [
+        "FingerprintManagerInteractor",
+        "FingerprintSettingsLib",
+    ],
+}

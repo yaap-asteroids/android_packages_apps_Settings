@@ -1,0 +1,190 @@
+/*
+ * Copyright (C) 2017 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file
+ * except in compliance with the License. You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software distributed under the
+ * License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied. See the License for the specific language governing
+ * permissions and limitations under the License.
+ */
+package com.android.settings.display;
+
+import static android.content.Intent.ACTION_SHOW_BRIGHTNESS_DIALOG;
+import static android.content.Intent.EXTRA_BRIGHTNESS_DIALOG_IS_FULL_WIDTH;
+import static android.content.Intent.EXTRA_BRIGHTNESS_DIALOG_WINDOW_TOKEN;
+
+
+import static com.android.systemui.shared.Flags.brightnessSystemUiDialog;
+
+import android.app.Activity;
+import android.app.ActivityOptions;
+import android.content.ContentResolver;
+import android.content.Context;
+import android.content.Intent;
+import android.database.ContentObserver;
+import android.hardware.display.DisplayManager;
+import android.hardware.display.DisplayManager.DisplayListener;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Process;
+import android.os.UserHandle;
+import android.os.UserManager;
+import android.provider.Settings.System;
+import android.text.TextUtils;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.preference.Preference;
+import androidx.preference.PreferenceScreen;
+
+import com.android.settings.R;
+import com.android.settings.Utils;
+import com.android.settings.core.BasePreferenceController;
+import com.android.settings.core.PreferenceControllerMixin;
+import com.android.settings.core.SettingsBaseActivity;
+import com.android.settingslib.core.lifecycle.Lifecycle;
+import com.android.settingslib.core.lifecycle.LifecycleObserver;
+import com.android.settingslib.core.lifecycle.events.OnStart;
+import com.android.settingslib.core.lifecycle.events.OnStop;
+import com.android.settingslib.transition.SettingsTransitionHelper;
+
+import java.text.NumberFormat;
+
+/**
+ * The top-level preference controller that updates the adaptive brightness level.
+ */
+// LINT.IfChange
+public class BrightnessLevelPreferenceController extends BasePreferenceController implements
+        PreferenceControllerMixin, LifecycleObserver, OnStart, OnStop {
+    private static final Uri BRIGHTNESS_ADJ_URI;
+    private final ContentResolver mContentResolver;
+    private final Handler mHandler = new Handler(Looper.getMainLooper());
+    private final DisplayManager mDisplayManager;
+    @Nullable
+    private Preference mPreference;
+
+    static {
+        BRIGHTNESS_ADJ_URI = System.getUriFor(System.SCREEN_AUTO_BRIGHTNESS_ADJ);
+    }
+
+    private ContentObserver mBrightnessObserver =
+            new ContentObserver(mHandler) {
+                @Override
+                public void onChange(boolean selfChange) {
+                    updatedSummary(mPreference);
+                }
+            };
+
+    private final DisplayListener mDisplayListener = new DisplayListener() {
+        @Override
+        public void onDisplayAdded(int displayId) {
+        }
+
+        @Override
+        public void onDisplayRemoved(int displayId) {
+        }
+
+        @Override
+        public void onDisplayChanged(int displayId) {
+            updatedSummary(mPreference);
+        }
+    };
+
+    public BrightnessLevelPreferenceController(@NonNull Context context,
+            @Nullable Lifecycle lifecycle) {
+        this(context, context.getString(R.string.preference_key_brightness_level), lifecycle);
+    }
+
+    private BrightnessLevelPreferenceController(@NonNull Context context, @NonNull String key,
+            @Nullable Lifecycle lifecycle) {
+        super(context, key);
+        mDisplayManager = context.getSystemService(DisplayManager.class);
+
+        if (lifecycle != null) {
+            lifecycle.addObserver(this);
+        }
+        mContentResolver = mContext.getContentResolver();
+    }
+
+    @Override
+    public int getAvailabilityStatus() {
+        return BrightnessLevelExtensionsKt.getBrightnessLevelAvailabilityStatus(mContext);
+    }
+
+    @Override
+    public void displayPreference(PreferenceScreen screen) {
+        super.displayPreference(screen);
+        mPreference = screen.findPreference(getPreferenceKey());
+    }
+
+    @Override
+    public void updateState(Preference preference) {
+        if (preference.isEnabled() && UserManager.get(mContext).hasBaseUserRestriction(
+                UserManager.DISALLOW_CONFIG_BRIGHTNESS, Process.myUserHandle())) {
+            preference.setEnabled(false);
+        }
+        updatedSummary(preference);
+    }
+
+    @Override
+    public void onStart() {
+        mContentResolver.registerContentObserver(BRIGHTNESS_ADJ_URI, false, mBrightnessObserver);
+        mDisplayManager.registerDisplayListener(mDisplayListener, mHandler,
+                DisplayManager.EVENT_TYPE_DISPLAY_BRIGHTNESS);
+        updatedSummary(mPreference);
+    }
+
+    @Override
+    public void onStop() {
+        mContentResolver.unregisterContentObserver(mBrightnessObserver);
+        mDisplayManager.unregisterDisplayListener(mDisplayListener);
+    }
+
+    @Override
+    public boolean handlePreferenceTreeClick(Preference preference) {
+        if (!TextUtils.equals(preference.getKey(), getPreferenceKey())) {
+            return false;
+        }
+        final Intent intent = new Intent(ACTION_SHOW_BRIGHTNESS_DIALOG);
+        intent.setPackage(Utils.SYSTEMUI_PACKAGE_NAME);
+        intent.putExtra(SettingsBaseActivity.EXTRA_PAGE_TRANSITION_TYPE,
+                SettingsTransitionHelper.TransitionType.TRANSITION_NONE);
+        intent.putExtra(EXTRA_BRIGHTNESS_DIALOG_IS_FULL_WIDTH, true);
+        final Bundle tokenBundle = new Bundle();
+        tokenBundle.putBinder(EXTRA_BRIGHTNESS_DIALOG_WINDOW_TOKEN,
+                ((Activity) mContext).getWindow().getDecorView().getWindowToken());
+        intent.putExtras(tokenBundle);
+
+        // Start activity in the same task and pass fade animations
+        final ActivityOptions options = ActivityOptions.makeCustomAnimation(mContext,
+                android.R.anim.fade_in, android.R.anim.fade_out);
+        if (brightnessSystemUiDialog()) {
+            intent.addFlags(Intent.FLAG_RECEIVER_REGISTERED_ONLY);
+            mContext.sendBroadcastAsUser(intent, UserHandle.SYSTEM);
+        } else {
+            options.setOverrideTaskTransition(true);
+            mContext.startActivityAsUser(intent, options.toBundle(), UserHandle.SYSTEM);
+        }
+        return true;
+    }
+
+    private void updatedSummary(Preference preference) {
+        if (preference != null) {
+            preference.setSummary(NumberFormat.getPercentInstance().format(getCurrentBrightness()));
+        }
+    }
+
+    private double getCurrentBrightness() {
+        return mDisplayManager.getBrightness(
+                mContext.getDisplay().getDisplayId(),
+                DisplayManager.BRIGHTNESS_UNIT_PERCENTAGE
+        ) / 100.0;
+    }
+}
+// LINT.ThenChange(BrightnessLevelPreference.kt, DisplayApiScreen.kt)

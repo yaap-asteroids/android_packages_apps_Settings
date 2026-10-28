@@ -1,0 +1,127 @@
+package: "com.android.settings.accessibility"
+container: "system_ext"
+
+# NOTE: Keep alphabetized to help limit merge conflicts from multiple simultaneous editors.
+
+flag {
+  name: "enable_a11y_menu_survey"
+  namespace: "accessibility"
+  description: "Allows a11y menu users to take survey."
+  bug: "487717690"
+  metadata {
+      purpose: PURPOSE_BUGFIX
+    }
+}
+
+flag {
+  name: "enable_camera_category"
+  namespace: "accessibility"
+  description: "Display in the camera_category. If that category is unavailable, the allowlist app should appear in the default downloads category"
+  bug: "500056538"
+}
+
+flag {
+  name: "enable_color_correction_survey"
+  namespace: "accessibility"
+  description: "Allows color correction users to take survey."
+  bug: "537089779"
+  metadata {
+    purpose: PURPOSE_BUGFIX
+  }
+}
+
+flag {
+  name: "enable_display_size_slider_state_description"
+  namespace: "accessibility"
+  description: "Enables descriptive state announcement for Display Size slider in TalkBack."
+  bug: "440211217"
+  metadata {
+      purpose: PURPOSE_BUGFIX
+    }
+}
+
+flag {
+    name: "enable_inset_focus_rings_in_suw_read_only"
+    namespace: "accessibility"
+    description: "Decides whether to enable inset focus rings in Accessibility surfaces during the SuW."
+    bug: "484084632"
+    is_fixed_read_only: true
+    metadata {
+      purpose: PURPOSE_BUGFIX
+    }
+}
+
+flag {
+  name: "enable_magnification_focus_following_dialog"
+  namespace: "accessibility"
+  description: "Decides whether to show the magnification focus following dialog in Settings app."
+  bug: "388336111"
+}
+
+flag {
+  name: "enable_magnification_mode_chooser_fragment"
+  namespace: "accessibility"
+  description: "Enables the magnification mode chooser fragment instead of the legacy dialog UI."
+  bug: "456047460"
+  metadata {
+    purpose: PURPOSE_BUGFIX
+  }
+}
+
+flag {
+  name: "enable_magnification_preference_dynamic_update_via_input_listener"
+  namespace: "accessibility"
+  description: "Dynamically updates the preference state by registering an InputDeviceListener to monitor input device changes."
+  bug: "514207517"
+  metadata {
+    purpose: PURPOSE_BUGFIX
+  }
+}
+
+flag {
+    name: "allow_remove_animations_in_setup_wizard"
+    namespace: "accessibility"
+    description: "Enables the setting to remove animations in Setup Wizard vision settings."
+    bug: "507171622"
+}
+
+flag {
+    name: "enable_setuplib_in_a11y_setup_page"
+    namespace: "accessibility"
+    description: "Decides whether to use new accessibility setup page uses the SetupLib implementation."
+    bug: "407080818"
+}
+
+flag {
+    name: "exclude_unsupported_shortcuts_from_tutorial"
+    namespace: "accessibility"
+    description: "Excludes unsupported shortcut types. If all types are unsupported, tutorial is not shown."
+    bug: "505830577"
+    metadata {
+        purpose: PURPOSE_BUGFIX
+    }
+}
+
+flag {
+    name: "hearing_device_control_api_screen"
+    namespace: "accessibility"
+    description: "Expose get/set apis to control remote hearing device"
+    bug: "493467446"
+}
+
+flag {
+    name: "hearing_devices_granular_output_routing_media"
+    namespace: "accessibility"
+    description: "Enables separate routing controls for Media"
+    bug: "500955433"
+}
+
+flag {
+    name: "redundant_font_size_tooltip_fix"
+    namespace: "accessibility"
+    description: "Decides whether to suppress the font size tooltip if the QS tile is already added."
+    bug: "279957753"
+    metadata {
+        purpose: PURPOSE_BUGFIX
+    }
+}

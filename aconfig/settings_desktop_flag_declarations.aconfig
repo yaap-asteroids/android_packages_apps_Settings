@@ -1,0 +1,146 @@
+package: "com.android.settings.flags"
+container: "system_ext"
+
+
+
+flag {
+    name: "pattern_input_click_support"
+    namespace: "android_settings"
+    description: "Feature flag for click support in pattern input."
+    bug: "403345215"
+}
+
+flag {
+    name: "show_user_details_settings_for_self"
+    namespace: "desktop_users_and_accounts"
+    description: " Show the user details settings for own account."
+    bug: "425579387"
+}
+flag {
+    name: "show_user_details_settings_for_self_2"
+    namespace: "users_and_accounts"
+    description: " Show the user details settings for own account."
+    bug: "425579387"
+}
+
+flag {
+    name: "show_add_users_from_signin_toggle"
+    namespace: "desktop_users_and_accounts"
+    description: "Controls whether to show the 'add users from the sign-in screen' toggle in Settings."
+    bug: "391862614"
+}
+
+flag {
+    name: "show_add_users_from_signin_toggle_2"
+    namespace: "users_and_accounts"
+    description: "Controls whether to show the 'add users from the sign-in screen' toggle in Settings."
+    bug: "391862614"
+}
+
+flag {
+   name: "show_top_level_device_category"
+   namespace: "desktop_personalization"
+   description: "Controls whether to show the new Device top-level category and re-groups related settings under it on Desktop devices"
+   bug: "452710958"
+}
+
+flag {
+    name: "hide_modes_setting_in_demo_mode"
+    namespace: "android_settings"
+    description: "Controls whether to hide modes setting in demo mode."
+    bug: "475928673"
+}
+
+flag {
+    name: "hide_dream_setting_in_demo_mode"
+    namespace: "android_settings"
+    description: "Controls whether to hide dream setting in demo mode."
+    bug: "447030851"
+}
+
+flag {
+    name: "hide_supervision_setting_in_demo_mode"
+    namespace: "android_settings"
+    description: "Controls whether to hide parental control setting in demo mode."
+    bug: "447029270"
+}
+
+flag {
+    name: "show_detailed_fingerprint_sensor_location"
+    namespace: "android_settings"
+    description: "Controls whether to show detailed fingerprint sensor location instructions to user during fingerprint enrollment process in SetupWizard on Desktop devices"
+    bug: "459527436"
+}
+
+flag {
+    name: "show_footer_buttons_on_password_confirm"
+    namespace: "android_settings"
+    description: "Controls whether to show Clear and Confirm buttons during password confirmation in Settings."
+    bug: "436650475"
+}
+
+flag {
+    name: "enable_rename_in_public_volume_settings"
+    namespace: "documentsui"
+    description: "Controls whether to allow renaming via the PublicVolumeSettings fragment"
+    bug: "350615090"
+}
+
+flag {
+    name: "enable_search_in_primary_pane"
+    namespace: "android_settings"
+    description: "Controls whether to enable launching search activity in the primary pane on larger screens."
+    bug: "493634729"
+}
+
+flag {
+    name: "show_pin_pad_ui_in_settings"
+    namespace: "android_settings"
+    description: " Show PIN pad UI for setting and confirming a PIN on Desktop devices."
+    bug: "402108099"
+}
+
+flag {
+    name: "default_focus_dialog_fingerprint_enroll"
+    namespace: "biometrics_framework"
+    description: "Enables setting default focus on the primary action button within dialogs shown by FingerprintEnrolll. This is primarily to ensure visibility with focus ring themes and improve keyboard navigation."
+    bug: "505825168"
+    metadata {
+        purpose: PURPOSE_BUGFIX
+    }
+}
+
+flag {
+    name: "move_print_settings_to_device_accessories"
+    namespace: "android_settings"
+    description: "Move Printing entry point to Device & accessories on desktop."
+    bug: "516341557"
+}
+
+flag {
+    name: "desktop_settings_reorg"
+    namespace: "android_settings"
+    description: "Controls whether to show the reorganized Connected Devices (wireless/BeTo) and Device & accessories (physical/USB) top-level categories on Desktop devices."
+    bug: "522350769"
+}
+
+flag {
+    name: "enable_updated_format_confirm"
+    namespace: "documentsui"
+    description: "Enables warning the user that formatting removable storage will erase all partitions."
+    bug: "518937455"
+}
+
+flag {
+    name: "enable_formatting_unmountable_volumes"
+    namespace: "documentsui"
+    description: "Enables formatting unmountable public volumes in the PublicVolumeSettings fragment."
+    bug: "522075975"
+}
+
+flag {
+    name: "enable_desktop_firmware_updates"
+    namespace: "android_settings"
+    description: "Controls whether to show the Firmware updates category and Available updates preference in Settings on Desktop devices."
+    bug: "474599378"
+}
