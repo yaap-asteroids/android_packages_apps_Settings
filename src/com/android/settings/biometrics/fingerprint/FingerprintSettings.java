@@ -220,7 +220,7 @@ public class FingerprintSettings extends SubSettings {
             if (manager == null || !manager.isHardwareDetected()) {
                 return null;
             }
-            if (manager.isPowerbuttonFps() && isScreenOffUnlcokSupported()) {
+            if (manager.isPowerbuttonFps() && isScreenOffUnlcokSupported(context, manager)) {
                 controllers.add(
                         new FingerprintUnlockCategoryController(
                                 context,
@@ -789,13 +789,32 @@ public class FingerprintSettings extends SubSettings {
             return false;
         }
 
+        private static boolean isScreenOffUnlcokSupported(Context context,
+                FingerprintManager manager) {
+            if (context == null || manager == null) {
+                return false;
+            }
+            if (manager.isPowerbuttonFps()) {
+                return context.getResources().getBoolean(
+                        com.android.internal.R.bool.config_performantAuthDefault);
+            }
+            for (FingerprintSensorPropertiesInternal prop :
+                    manager.getSensorPropertiesInternal()) {
+                if (prop.isAnyUdfpsType()) {
+                    return context.getResources().getBoolean(
+                            com.android.internal.R.bool.config_screen_off_udfps_enabled);
+                }
+            }
+            return false;
+        }
+
         private boolean isScreenOffUnlcokSupported() {
             if (isUdfps()) {
                 return getContext().getResources().getBoolean(
                         com.android.internal.R.bool.config_screen_off_udfps_enabled);
             } else if (isSfps()) {
                 return getContext().getResources().getBoolean(
-                        com.android.internal.R.bool.config_fingerprintWakeAndUnlock);
+                        com.android.internal.R.bool.config_performantAuthDefault);
             }
             return false;
         }
