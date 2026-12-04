@@ -28,6 +28,7 @@ import android.net.LinkProperties
 import android.net.wifi.WifiInfo
 import android.net.wifi.WifiManager
 import android.os.Build
+import android.os.SystemProperties
 import android.os.SystemClock
 import android.provider.Settings.Global.DEVICE_NAME
 import com.android.settings.R
@@ -121,7 +122,7 @@ class MyDeviceInfoApiFirstScreen :
         ) {
             sensitivityLevel(SensitivityLevel.DO_NOT_EXPOSE)
 
-            get { execute { Build.DISPLAY } }
+            get { execute { SystemProperties.get("ro.candy.display.version", Build.DISPLAY) } }
         }
 
         preference(

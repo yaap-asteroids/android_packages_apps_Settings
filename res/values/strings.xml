@@ -9466,6 +9466,8 @@
 
     <!-- Notification sound summary when chosen sound is the system default. -->
     <string name="notification_sound_default">Default notification sound</string>
+    <string name="notification_sound_vib_screen_on_title">Screen-On Notifications</string>
+    <string name="notification_sound_vib_screen_on_summary">Allow sound and vibration alerts when the screen is on</string>
 
     <!-- Sound: Title for the option defining the default alarm sound. [CHAR LIMIT=30] -->
     <string name="alarm_ringtone_title">Default alarm sound</string>

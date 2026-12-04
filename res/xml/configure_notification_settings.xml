@@ -216,6 +216,13 @@
              android:title="@string/silent_notifications_status_bar"
              settings:controller="com.android.settings.notification.SilentStatusBarPreferenceController"/>
 
+        <com.android.settings.custom.preference.SystemSettingSwitchPreference
+            android:key="notification_sound_vib_screen_on"
+            android:order="26"
+            android:title="@string/notification_sound_vib_screen_on_title"
+            android:summary="@string/notification_sound_vib_screen_on_summary"
+            android:defaultValue="true" />
+
         <SwitchPreferenceCompat
             android:key="show_snooze_options"
             android:order="26"
