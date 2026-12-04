@@ -212,6 +212,9 @@ android_app {
     certificate: "platform",
     system_ext_specific: true,
     privileged: true,
+    dex_preopt: {
+        app_image: true,
+    },
     required: [
         "privapp_whitelist_com.android.settings",
         "settings-platform-compat-config",
