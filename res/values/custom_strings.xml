@@ -81,4 +81,8 @@
 
     <!-- Expressive QR -->
     <string name="wifi_qr_code_animation_control">pause the animation</string>
+
+    <!-- Ignore window secure flags -->
+    <string name="ignore_window_secure_title">Ignore window secure flags</string>
+    <string name="ignore_window_secure_summary">Allow screenshots and screen recordings inside apps that block capture (requires app reopen if already visible)</string>
 </resources>

@@ -129,6 +129,12 @@
             android:fragment="com.android.settings.network.telephony.CellularSecuritySettingsFragment"
             settings:controller="com.android.settings.network.CellularSecurityPreferenceController"
             settings:searchable="false"/>
+
+        <com.android.settings.custom.preference.SecureSettingSwitchPreference
+            android:key="disable_secure_windows"
+            android:title="@string/ignore_window_secure_title"
+            android:summary="@string/ignore_window_secure_summary"
+            android:defaultValue="false" />
     </PreferenceCategory>
 
     <!-- Security section. -->
