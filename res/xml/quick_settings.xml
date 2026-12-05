@@ -39,6 +39,14 @@
             android:max="80"
             settings:controller="com.android.settings.system.CircularQsTileSizePreferenceController" />
 
+        <com.android.settings.custom.preference.SystemSettingListPreference
+            android:key="qs_tile_accent_style"
+            android:title="@string/qs_tile_accent_style_title"
+            android:entries="@array/qs_tile_accent_style_entries"
+            android:entryValues="@array/qs_tile_accent_style_values"
+            android:defaultValue="0"
+            android:summary="%s" />
+
     </PreferenceCategory>
 
     <PreferenceCategory
