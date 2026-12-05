@@ -155,6 +155,10 @@
     <string name="omf_preview_serif_mono_sample">Courier Prime: Typewriter slab-serif monospace 0123456789</string>
     <string name="omf_action_apply">Apply</string>
     <string name="omf_action_reset">Reset defaults</string>
+    <string name="omf_restart_title">Restart to apply fonts?</string>
+    <string name="omf_restart_message">Fonts are saved. New apps use them right away, but the status bar, Quick Settings and apps that are already open update after a restart.</string>
+    <string name="omf_restart_now">Restart now</string>
+    <string name="omf_restart_later">Later</string>
     <string name="omf_toast_applied">Font settings applied. Reopen apps or reboot for full effect.</string>
     <string name="omf_toast_apply_failed">Failed to apply font settings</string>
     <string name="omf_toast_reset">Reset to Oh My Font defaults (tap Apply to save)</string>

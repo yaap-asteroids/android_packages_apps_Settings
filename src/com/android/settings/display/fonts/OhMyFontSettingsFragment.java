@@ -20,12 +20,14 @@ import android.app.settings.SettingsEnums;
 import android.content.Context;
 import android.os.Bundle;
 import android.os.IBinder;
+import android.os.PowerManager;
 import android.os.ServiceManager;
 import android.util.Log;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.preference.ListPreference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
@@ -77,6 +79,9 @@ public class OhMyFontSettingsFragment extends SettingsPreferenceFragment
     private SwitchPreferenceCompat mOverrideSourceSansSwitch;
 
     // SF Pro Upright
+    /** Mirrors OhMyFontOverlay.MIN_BODY_HEAVY_GAP in the framework. */
+    private static final int MIN_BODY_HEAVY_GAP = 100;
+
     private OhMyFontSliderPreference mBodyWeightSlider;
     private OhMyFontSliderPreference mHeavyWeightSlider;
     private OhMyFontSliderPreference mUprightWeightShiftSlider;
@@ -281,6 +286,10 @@ public class OhMyFontSettingsFragment extends SettingsPreferenceFragment
                 R.string.omf_body_weight_title, R.string.omf_body_weight_desc,
                 200, 700, 5, mModel.bodyWeight, OhMyFontSettingsFragment::formatWeightLabel, v -> {
                     mModel.bodyWeight = v;
+                    // Keep headlines visibly heavier than body text.
+                    if (mModel.heavyWeight < v + MIN_BODY_HEAVY_GAP) {
+                        mModel.heavyWeight = Math.min(900, v + MIN_BODY_HEAVY_GAP);
+                    }
                     onModelChanged();
                 });
 
@@ -288,6 +297,9 @@ public class OhMyFontSettingsFragment extends SettingsPreferenceFragment
                 R.string.omf_heavy_weight_title, R.string.omf_heavy_weight_desc,
                 400, 900, 5, mModel.heavyWeight, OhMyFontSettingsFragment::formatWeightLabel, v -> {
                     mModel.heavyWeight = v;
+                    if (mModel.bodyWeight > v - MIN_BODY_HEAVY_GAP) {
+                        mModel.bodyWeight = Math.max(200, v - MIN_BODY_HEAVY_GAP);
+                    }
                     onModelChanged();
                 });
 
@@ -604,11 +616,30 @@ public class OhMyFontSettingsFragment extends SettingsPreferenceFragment
             mSavedJson = json;
             updatePreview();
             if (ctx != null) {
-                Toast.makeText(ctx, R.string.omf_toast_applied, Toast.LENGTH_LONG).show();
+                showRestartDialog(ctx);
             }
         } else if (ctx != null) {
             Toast.makeText(ctx, R.string.omf_toast_apply_failed, Toast.LENGTH_SHORT).show();
         }
+    }
+
+    /**
+     * Running processes (SystemUI, launcher, open apps) keep the font map they started with, so
+     * the new fonts only reach the status bar, Quick Settings and open apps after a restart.
+     */
+    private void showRestartDialog(@NonNull Context ctx) {
+        new AlertDialog.Builder(ctx)
+                .setTitle(R.string.omf_restart_title)
+                .setMessage(R.string.omf_restart_message)
+                .setPositiveButton(R.string.omf_restart_now, (dialog, which) -> {
+                    final PowerManager pm = ctx.getSystemService(PowerManager.class);
+                    if (pm != null) {
+                        pm.reboot(null);
+                    }
+                })
+                .setNegativeButton(R.string.omf_restart_later, (dialog, which) ->
+                        Toast.makeText(ctx, R.string.omf_toast_applied, Toast.LENGTH_LONG).show())
+                .show();
     }
 
     @Override
