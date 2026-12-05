@@ -21,6 +21,7 @@ import android.animation.ObjectAnimator;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.content.res.TypedArray;
+import android.graphics.Color;
 import android.graphics.Insets;
 import android.graphics.Point;
 import android.graphics.Rect;
@@ -273,6 +274,7 @@ public class UdfpsEnrollEnrollingView extends GlifLayout {
 
         if (!mIsLandscape) {
             adjustPortraitPaddings();
+            keepFooterOffSensor();
         } else if (mShouldUseReverseLandscape) {
             swapHeaderAndContent();
         }
@@ -327,6 +329,23 @@ public class UdfpsEnrollEnrollingView extends GlifLayout {
 
         mUdfpsEnrollView.setOverlayParams(params);
         mUdfpsEnrollView.setEnrollHelper(udfpsEnrollHelper);
+    }
+
+    /**
+     * Low sensors (e.g. asteroids) sit inside the footer bar, which would paint over the
+     * enrollment icon: make the bar see-through and move its button to the side.
+     */
+    private void keepFooterOffSensor() {
+        post(() -> {
+            final FooterBarMixin footer = getMixin(FooterBarMixin.class);
+            final LinearLayout container = footer.getButtonContainer();
+            final Button secondary = footer.getSecondaryButtonView();
+            if (container == null || secondary == null) return;
+            container.setBackgroundColor(Color.TRANSPARENT);
+            container.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+            secondary.setLayoutParams(new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        });
     }
 
     private void adjustPortraitPaddings() {
