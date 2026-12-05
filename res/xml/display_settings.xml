@@ -50,6 +50,12 @@
             settings:keywords="@string/keywords_display_hdr_brightness"
             settings:controller="com.android.settings.display.HdrBrightnessPreferenceController"/>
 
+        <Preference
+            android:key="qs_brightness_slider_shortcut"
+            android:title="@string/quick_settings_brightness_category"
+            android:summary="@string/qs_brightness_shortcut_summary"
+            android:fragment="com.android.settings.system.QuickSettingsFragment" />
+
     </PreferenceCategory>
 
     <PreferenceCategory

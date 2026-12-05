@@ -107,4 +107,16 @@
     <string name="qs_tiles_circular_size_title">Circular tile size</string>
     <string name="qs_tiles_circular_size_summary">Scale tile height and icon background (72–80 dp)</string>
     <string name="qs_tiles_circular_size_summary_value">%1$d dp</string>
+
+    <!-- Quick Settings brightness slider -->
+    <string name="quick_settings_brightness_category">Brightness slider</string>
+    <string name="qs_brightness_shortcut_summary">Visibility, position, and rounded slider style in Quick Settings</string>
+    <string name="qs_show_brightness_title">Show brightness slider</string>
+    <string name="qs_brightness_visibility_hidden">Hidden</string>
+    <string name="qs_brightness_visibility_qs">Expanded Quick Settings only</string>
+    <string name="qs_brightness_visibility_always">Always (Quick &amp; expanded)</string>
+    <string name="qs_brightness_position_bottom_title">Bottom brightness slider</string>
+    <string name="qs_brightness_position_bottom_summary">Place the brightness slider at the bottom of Quick Settings</string>
+    <string name="qs_brightness_slider_round_title">Rounded brightness slider</string>
+    <string name="qs_brightness_slider_round_summary">Use a rounded pill track with an inset brightness icon</string>
 </resources>

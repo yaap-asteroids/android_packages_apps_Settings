@@ -41,4 +41,32 @@
 
     </PreferenceCategory>
 
+    <PreferenceCategory
+        android:key="quick_settings_brightness_category"
+        android:title="@string/quick_settings_brightness_category">
+
+        <com.android.settings.custom.preference.SecureSettingListPreference
+            android:key="qs_show_brightness"
+            android:title="@string/qs_show_brightness_title"
+            android:entries="@array/qs_brightness_visibility_entries"
+            android:entryValues="@array/qs_brightness_visibility_values"
+            android:defaultValue="1"
+            android:summary="%s" />
+
+        <com.android.settings.custom.preference.SecureSettingSwitchPreference
+            android:key="qs_brightness_position_bottom"
+            android:title="@string/qs_brightness_position_bottom_title"
+            android:summary="@string/qs_brightness_position_bottom_summary"
+            android:defaultValue="false"
+            settings:controller="com.android.settings.system.QsBrightnessOptionDependencyController" />
+
+        <com.android.settings.custom.preference.SystemSettingSwitchPreference
+            android:key="qs_brightness_slider_round"
+            android:title="@string/qs_brightness_slider_round_title"
+            android:summary="@string/qs_brightness_slider_round_summary"
+            android:defaultValue="false"
+            settings:controller="com.android.settings.system.QsBrightnessOptionDependencyController" />
+
+    </PreferenceCategory>
+
 </PreferenceScreen>
