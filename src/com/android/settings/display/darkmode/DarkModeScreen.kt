@@ -117,6 +117,7 @@ abstract class BaseDarkModeScreen(context: Context, val isUiOnly: Boolean) :
                     val modeStorage = DarkThemeModeStorage(context)
                     +StandardDarkModeSelectorPreference(modeStorage, isUiOnly)
                     +ExpandedDarkModeSelectorPreference(modeStorage, isUiOnly)
+                    +BlackThemePreference()
                 }
             +PreferenceCategory(
                 key = "display_category",

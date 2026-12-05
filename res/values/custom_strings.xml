@@ -126,6 +126,11 @@
     <string name="qs_tile_accent_style_full">Full accent</string>
     <string name="qs_tile_accent_style_gradient">Vibrant gradient</string>
 
+    <!-- Dark theme: extra dark -->
+    <string name="black_theme_title">Extra dark</string>
+    <string name="black_theme_summary">Use pure black backgrounds in dark theme</string>
+    <string name="black_theme_purpose" translatable="false">Toggles pure black surfaces in dark theme.</string>
+
     <!-- About phone -->
     <string name="about_phone_fruitzail_tag" translatable="false">With Love by fruitzail</string>
 </resources>
