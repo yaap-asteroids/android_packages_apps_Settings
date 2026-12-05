@@ -65,8 +65,16 @@
             android:summary="@string/battery_percentage_summary_status_bar"
             settings:controller="com.android.settings.display.BatteryPercentagePreferenceController" />
 
+        <com.android.settings.custom.preference.SystemSettingSwitchPreference
+            android:key="status_bar_legacy_icons"
+            android:title="@string/status_bar_legacy_icons_title"
+            android:summary="@string/status_bar_legacy_icons_summary"
+            android:defaultValue="false"
+            android:disableDependentsState="true" />
+
         <com.android.settings.custom.preference.SystemSettingListPreference
             android:key="status_bar_battery_style"
+            android:dependency="status_bar_legacy_icons"
             android:title="@string/status_bar_battery_style_title"
             android:entries="@array/status_bar_battery_style_entries"
             android:entryValues="@array/status_bar_battery_style_values"

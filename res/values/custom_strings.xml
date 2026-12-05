@@ -91,6 +91,9 @@
     <string name="gphotos_spoof_summary">Spoof Pixel XL device identity for unlimited original-quality backup in Google Photos (force-close Photos after toggling)</string>
 
     <!-- Status bar battery style & percentage position -->
+    <string name="status_bar_legacy_icons_title">Android 14 style icons</string>
+    <string name="status_bar_legacy_icons_summary">Use the classic Wi-Fi, mobile signal, network type, Bluetooth and battery icons in the status bar</string>
+    <string name="status_bar_battery_percent_outside_legacy_summary">Always shown next to the Android 14 battery icon</string>
     <string name="status_bar_battery_style_title">Battery icon style</string>
     <string name="status_bar_battery_style_default">Default pill</string>
     <string name="status_bar_battery_style_circle">Thick circle</string>

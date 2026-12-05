@@ -84,6 +84,9 @@ public class StatusBarBatteryPercentOutsidePreferenceController extends BasePref
         mContext.getContentResolver().registerContentObserver(
                 Settings.System.getUriFor(Settings.System.STATUS_BAR_BATTERY_STYLE),
                 false, mObserver);
+        mContext.getContentResolver().registerContentObserver(
+                Settings.System.getUriFor(Settings.System.STATUS_BAR_LEGACY_ICONS),
+                false, mObserver);
     }
 
     @Override
@@ -105,6 +108,9 @@ public class StatusBarBatteryPercentOutsidePreferenceController extends BasePref
         final boolean isCircle = Settings.System.getInt(
                 mContext.getContentResolver(),
                 Settings.System.STATUS_BAR_BATTERY_STYLE, 0) == 1;
+        final boolean isLegacy = Settings.System.getInt(
+                mContext.getContentResolver(),
+                Settings.System.STATUS_BAR_LEGACY_ICONS, 0) != 0;
         final boolean isOutside = Settings.System.getInt(
                 mContext.getContentResolver(),
                 Settings.System.STATUS_BAR_BATTERY_PERCENT_OUTSIDE, 0) != 0;
@@ -113,6 +119,10 @@ public class StatusBarBatteryPercentOutsidePreferenceController extends BasePref
             toggle.setEnabled(false);
             toggle.setChecked(isOutside);
             toggle.setSummary(R.string.status_bar_battery_percent_outside_summary);
+        } else if (isLegacy) {
+            toggle.setEnabled(false);
+            toggle.setChecked(true);
+            toggle.setSummary(R.string.status_bar_battery_percent_outside_legacy_summary);
         } else if (isCircle) {
             toggle.setEnabled(false);
             toggle.setChecked(true);
