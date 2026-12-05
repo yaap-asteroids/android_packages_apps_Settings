@@ -210,6 +210,13 @@
             android:fragment="com.android.settings.system.ShadePanelsFragment"
             settings:controller="com.android.settings.system.ShadePanelsPreferenceController"/>
 
+        <Preference
+            android:key="quick_settings"
+            android:title="@string/quick_settings_title"
+            android:summary="@string/quick_settings_summary"
+            android:order="24"
+            android:fragment="com.android.settings.system.QuickSettingsFragment" />
+
         <SwitchPreferenceCompat
              android:key="silent_icons"
              android:order="25"

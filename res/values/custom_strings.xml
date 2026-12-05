@@ -97,4 +97,14 @@
     <string name="status_bar_battery_percent_outside_title">Battery percentage next to icon</string>
     <string name="status_bar_battery_percent_outside_summary">Show percentage alongside the battery icon instead of inside it</string>
     <string name="status_bar_battery_percent_outside_circle_summary">Always shown next to the circular battery icon</string>
+
+    <!-- Quick Settings -->
+    <string name="quick_settings_title">Quick settings</string>
+    <string name="quick_settings_summary">Tile shape and brightness slider options</string>
+    <string name="quick_settings_tiles_category">Quick settings tiles</string>
+    <string name="qs_tiles_circular_title">Circular tiles</string>
+    <string name="qs_tiles_circular_summary">Use circles for icon tiles and pill shapes for wide tiles</string>
+    <string name="qs_tiles_circular_size_title">Circular tile size</string>
+    <string name="qs_tiles_circular_size_summary">Scale tile height and icon background (72–80 dp)</string>
+    <string name="qs_tiles_circular_size_summary_value">%1$d dp</string>
 </resources>
