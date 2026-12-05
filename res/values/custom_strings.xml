@@ -85,4 +85,8 @@
     <!-- Ignore window secure flags -->
     <string name="ignore_window_secure_title">Ignore window secure flags</string>
     <string name="ignore_window_secure_summary">Allow screenshots and screen recordings inside apps that block capture (requires app reopen if already visible)</string>
+
+    <!-- Unlimited Google Photos storage -->
+    <string name="gphotos_spoof_title">Unlimited Google Photos backup</string>
+    <string name="gphotos_spoof_summary">Spoof Pixel XL device identity for unlimited original-quality backup in Google Photos (force-close Photos after toggling)</string>
 </resources>
