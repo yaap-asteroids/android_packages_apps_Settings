@@ -132,5 +132,6 @@
     <string name="black_theme_purpose" translatable="false">Toggles pure black surfaces in dark theme.</string>
 
     <!-- About phone -->
+    <string name="candy_logo_title" translatable="false">CandyOS</string>
     <string name="about_phone_fruitzail_tag" translatable="false">With Love by fruitzail</string>
 </resources>

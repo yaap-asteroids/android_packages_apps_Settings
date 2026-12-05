@@ -22,6 +22,11 @@
     android:title="@string/about_settings">
 
     <com.android.settingslib.widget.LayoutPreference
+        android:key="candy_logo_header"
+        android:layout="@layout/candy_logo_header"
+        android:selectable="false"/>
+
+    <com.android.settingslib.widget.LayoutPreference
         android:key="my_device_info_header"
         android:layout="@layout/settings_entity_header"
         android:selectable="false"
