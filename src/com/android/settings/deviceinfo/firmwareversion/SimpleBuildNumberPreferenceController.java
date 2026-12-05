@@ -17,8 +17,6 @@
 package com.android.settings.deviceinfo.firmwareversion;
 
 import android.content.Context;
-import android.os.Build;
-import android.os.SystemProperties;
 import android.text.BidiFormatter;
 
 import com.android.settings.core.BasePreferenceController;
@@ -39,7 +37,7 @@ public class SimpleBuildNumberPreferenceController extends BasePreferenceControl
     @Override
     public CharSequence getSummary() {
         return BidiFormatter.getInstance().unicodeWrap(
-                SystemProperties.get("ro.candy.display.version", Build.DISPLAY));
+                com.android.settings.deviceinfo.BuildNumberPreferenceController.getDisplayVersion());
     }
 }
 // LINT.ThenChange(SimpleBuildNumberPreference.kt)

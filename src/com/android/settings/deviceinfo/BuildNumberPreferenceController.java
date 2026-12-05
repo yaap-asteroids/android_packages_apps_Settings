@@ -96,8 +96,13 @@ public class BuildNumberPreferenceController extends BasePreferenceController im
 
     @Override
     public CharSequence getSummary() {
-        return BidiFormatter.getInstance().unicodeWrap(
-                SystemProperties.get("ro.candy.display.version", Build.DISPLAY));
+        return BidiFormatter.getInstance().unicodeWrap(getDisplayVersion());
+    }
+
+    /** CandyOS build number; built here because sysprop values can't contain spaces. */
+    public static String getDisplayVersion() {
+        final String version = SystemProperties.get("ro.candy.display.version");
+        return version.isEmpty() ? Build.DISPLAY : "CandyOS " + version;
     }
 
     @Override
