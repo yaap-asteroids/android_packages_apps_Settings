@@ -89,4 +89,12 @@
     <!-- Unlimited Google Photos storage -->
     <string name="gphotos_spoof_title">Unlimited Google Photos backup</string>
     <string name="gphotos_spoof_summary">Spoof Pixel XL device identity for unlimited original-quality backup in Google Photos (force-close Photos after toggling)</string>
+
+    <!-- Status bar battery style & percentage position -->
+    <string name="status_bar_battery_style_title">Battery icon style</string>
+    <string name="status_bar_battery_style_default">Default pill</string>
+    <string name="status_bar_battery_style_circle">Thick circle</string>
+    <string name="status_bar_battery_percent_outside_title">Battery percentage next to icon</string>
+    <string name="status_bar_battery_percent_outside_summary">Show percentage alongside the battery icon instead of inside it</string>
+    <string name="status_bar_battery_percent_outside_circle_summary">Always shown next to the circular battery icon</string>
 </resources>
