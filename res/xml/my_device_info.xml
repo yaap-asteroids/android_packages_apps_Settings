@@ -154,10 +154,18 @@
             settings:enableCopying="true"
             settings:controller="com.android.settings.deviceinfo.BuildNumberPreferenceController"/>
 
+        <!-- Maintainer tag -->
+        <Preference
+            android:key="fruitzail_tag"
+            android:order="44"
+            android:icon="@drawable/ic_fruitzail_love"
+            android:title="@string/about_phone_fruitzail_tag"
+            android:selectable="false"/>
+
         <!-- Device up time -->
         <Preference
             android:key="up_time"
-            android:order="44"
+            android:order="45"
             android:title="@string/status_up_time"
             android:summary="@string/summary_placeholder"
             android:selectable="false"/>
@@ -165,7 +173,7 @@
         <!-- Battery information -->
         <Preference
             android:key="battery_info"
-            android:order="45"
+            android:order="46"
             android:title="@string/battery_info"
             android:fragment="com.android.settings.deviceinfo.batteryinfo.BatteryInfoFragment"
             settings:keywords="@string/keywords_battery_info"

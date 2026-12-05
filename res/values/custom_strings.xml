@@ -125,4 +125,7 @@
     <string name="qs_tile_accent_style_default">Default (split dual-target)</string>
     <string name="qs_tile_accent_style_full">Full accent</string>
     <string name="qs_tile_accent_style_gradient">Vibrant gradient</string>
+
+    <!-- About phone -->
+    <string name="about_phone_fruitzail_tag" translatable="false">With Love by fruitzail</string>
 </resources>
