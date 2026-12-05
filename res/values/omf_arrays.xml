@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="omf_preset_entries">
+        <item>Default (SF Pro — Regular body, Medium heavy)</item>
+        <item>SF Pro Rounded (Soft &amp; friendly)</item>
+        <item>iOS Classic (Grade G1 + Dynamic opsz)</item>
+        <item>Semi-Condensed (Compact 80%)</item>
+        <item>Condensed (Narrow 60%)</item>
+        <item>Compressed (Ultra-narrow 47%)</item>
+        <item>Semi-Expanded (Wide 116%)</item>
+        <item>Expanded (Ultra-wide 134%)</item>
+        <item>Crisp Dark Mode (High Grade G3 + OPSZa)</item>
+        <item>Light &amp; Airy (Lighter body, Medium heavy)</item>
+        <item>Bold &amp; Punchy (Heavier body &amp; headlines)</item>
+        <item>Editorial Reading (High legibility + Tabular digits)</item>
+    </string-array>
+
+    <string-array name="omf_preset_values" translatable="false">
+        <item>default</item>
+        <item>rounded</item>
+        <item>ios_classic</item>
+        <item>semi_condensed</item>
+        <item>condensed</item>
+        <item>compressed</item>
+        <item>semi_expanded</item>
+        <item>expanded</item>
+        <item>high_grade</item>
+        <item>light_airy</item>
+        <item>bold_display</item>
+        <item>editorial</item>
+    </string-array>
+
+    <string-array name="omf_gs_entries">
+        <item>Keep Google Sans</item>
+        <item>Mix (replace body, keep headlines)</item>
+        <item>Replace all Google Sans</item>
+    </string-array>
+
+    <string-array name="omf_gs_values" translatable="false">
+        <item>keep</item>
+        <item>mix</item>
+        <item>replace</item>
+    </string-array>
+</resources>

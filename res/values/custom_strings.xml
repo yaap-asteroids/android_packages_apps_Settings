@@ -134,4 +134,129 @@
     <!-- About phone -->
     <string name="candy_logo_title" translatable="false">CandyOS</string>
     <string name="about_phone_fruitzail_tag" translatable="false">With Love by fruitzail</string>
+
+    <!-- Display -> Fonts (Oh My Font) -->
+    <string name="omf_fonts_title">Fonts</string>
+    <string name="omf_fonts_summary">Oh My Font — SF Pro, New York, SF Mono &amp; live axis tuning</string>
+    <string name="omf_preview_status_stock">Stock Android fonts active</string>
+    <string name="omf_preview_status_active">Oh My Font active</string>
+    <string name="omf_preview_status_unsaved">Previewing unsaved changes — tap Apply to save</string>
+    <string name="omf_preview_status_missing">OMF font files not found in /product/fonts/</string>
+    <string name="omf_preview_axes_stock">Using untouched stock Android Roboto &amp; Google Sans</string>
+    <string name="omf_preview_headline_sample">Oh My Font — CandyOS</string>
+    <string name="omf_preview_body_sample">The quick brown fox jumps over 0123456789 lazy dogs. IJl 01469a 12:34</string>
+    <string name="omf_preview_italic_sample">Italic: Typography is the craft of endowing human language with visual form.</string>
+    <string name="omf_preview_condensed_sample">Condensed: Compact headlines and dense UI labels stay crisp.</string>
+    <string name="omf_preview_serif_sample">New York Serif: Classic editorial proportions for long-form reading.</string>
+    <string name="omf_preview_mono_sample">SF Mono: const font = (w, o) =&gt; w * 0.40 + o; // 0123456789</string>
+    <string name="omf_preview_serif_mono_sample">Courier Prime: Typewriter slab-serif monospace 0123456789</string>
+    <string name="omf_action_apply">Apply</string>
+    <string name="omf_action_reset">Reset defaults</string>
+    <string name="omf_toast_applied">Font settings applied. Reopen apps or reboot for full effect.</string>
+    <string name="omf_toast_apply_failed">Failed to apply font settings</string>
+    <string name="omf_toast_reset">Reset to Oh My Font defaults (tap Apply to save)</string>
+
+    <string name="omf_cat_general">General &amp; Presets</string>
+    <string name="omf_enable_title">Enable Oh My Font</string>
+    <string name="omf_enable_summary">Use bundled SF Pro, New York, SF Mono, and Courier Prime typefaces</string>
+    <string name="omf_preset_title">Typography preset</string>
+    <string name="omf_opsz_title">Optical size (opsz)</string>
+    <string name="omf_opsz_desc">Adjusts letter shapes &amp; spacing for readability. Lower = tighter display style; higher = wider, crisper text for small screens</string>
+    <string name="omf_dynamic_opsz_title">Dynamic optical size (OPSZa)</string>
+    <string name="omf_dynamic_opsz_summary">Automatically opens up heavier weights and tightens lighter weights, just like Apple iOS</string>
+
+    <string name="omf_cat_families">Font Families &amp; System Integration</string>
+    <string name="omf_sans_title">Sans-serif (SF Pro)</string>
+    <string name="omf_sans_summary">Main UI font across Android menus, notifications, and apps</string>
+    <string name="omf_rounded_title">SF Pro Rounded</string>
+    <string name="omf_rounded_summary">Switches upright UI text to the softer, rounded-corner SF Pro variant</string>
+    <string name="omf_serif_title">Serif (New York)</string>
+    <string name="omf_serif_summary">Editorial serif font used in books, articles, and websites</string>
+    <string name="omf_mono_title">Monospace (SF Mono)</string>
+    <string name="omf_mono_summary">Fixed-width font used in terminals, code blocks, and developer tools</string>
+    <string name="omf_serif_mono_title">Serif monospace (Courier Prime)</string>
+    <string name="omf_serif_mono_summary">Typewriter-style fixed-width font for classic monospace text</string>
+    <string name="omf_gs_title">Google Sans handling</string>
+    <string name="omf_override_roboto_title">Override Roboto family</string>
+    <string name="omf_override_roboto_summary">Also apply SF Pro to apps that explicitly ask for Roboto</string>
+    <string name="omf_override_roboto_flex_title">Override Roboto Flex family</string>
+    <string name="omf_override_roboto_flex_summary">Also apply SF Pro to Material 3 apps requesting Roboto Flex</string>
+    <string name="omf_override_source_sans_title">Override Source Sans Pro</string>
+    <string name="omf_override_source_sans_summary">Also apply SF Pro to apps requesting Source Sans Pro</string>
+
+    <string name="omf_cat_upright">SF Pro Main Controls (Body, Heavy, Width, Grade)</string>
+    <string name="omf_body_weight_title">Body text weight (Default: Regular)</string>
+    <string name="omf_body_weight_desc">Thickness of everyday reading text, messages, and menus (400 = Regular)</string>
+    <string name="omf_heavy_weight_title">Headline &amp; heavy weight (Default: Medium)</string>
+    <string name="omf_heavy_weight_desc">Thickness of titles, headers, and emphasized labels (510 = Medium, 600 = SemiBold, 700 = Bold)</string>
+    <string name="omf_upright_wght_shift_title">Global weight shift (all weights)</string>
+    <string name="omf_upright_wght_shift_desc">Makes every weight thinner (-) or thicker (+) together while keeping contrast</string>
+    <string name="omf_upright_wdth_title">Width (wdth)</string>
+    <string name="omf_upright_wdth_desc" formatted="false">How narrow or wide letters look. Below 100% fits more text per line; above 100% looks broader</string>
+    <string name="omf_upright_grad_title">Grade (GRAD)</string>
+    <string name="omf_upright_grad_desc">Makes strokes look slightly bolder without widening letters or shifting text layout — great for dark mode</string>
+    <string name="omf_rounded_spac_title">Rounded letter spacing (SPAC)</string>
+    <string name="omf_rounded_spac_desc">Controls breathing room between characters when SF Pro Rounded is enabled</string>
+
+    <string name="omf_cat_weights">SF Pro Per-Weight Fine-Tuning (All 9 Weights)</string>
+    <string name="omf_weight_slot_desc">Fine-tune the exact stroke thickness for this weight slot (1 = hairline, 1000 = ultra-heavy)</string>
+    <string name="omf_w100_title">Thin (100)</string>
+    <string name="omf_w200_title">ExtraLight (200)</string>
+    <string name="omf_w300_title">Light (300)</string>
+    <string name="omf_w400_title">Regular (400)</string>
+    <string name="omf_w500_title">Medium (500)</string>
+    <string name="omf_w600_title">SemiBold (600)</string>
+    <string name="omf_w700_title">Bold (700)</string>
+    <string name="omf_w800_title">ExtraBold (800)</string>
+    <string name="omf_w900_title">Black (900)</string>
+
+    <string name="omf_cat_italic">SF Pro Italic Axes</string>
+    <string name="omf_italic_wght_shift_title">Italic weight offset</string>
+    <string name="omf_italic_wght_shift_desc">Makes slanted italic text slightly lighter (-) or heavier (+) relative to upright text</string>
+    <string name="omf_italic_yaxs_title">Italic vertical stretch (YAXS)</string>
+    <string name="omf_italic_yaxs_desc">Subtly boosts italic stroke contrast &amp; vertical height (400 = standard)</string>
+
+    <string name="omf_cat_condensed">SF Pro Condensed Axes</string>
+    <string name="omf_condensed_wdth_title">Condensed width (wdth)</string>
+    <string name="omf_condensed_wdth_desc" formatted="false">How narrow condensed labels and compact widgets appear (80% = Semi-Condensed)</string>
+    <string name="omf_condensed_grad_title">Condensed grade (GRAD)</string>
+    <string name="omf_condensed_grad_desc">Adds visual crispness to narrow condensed text without making it wider</string>
+    <string name="omf_condensed_wght_shift_title">Condensed weight offset</string>
+    <string name="omf_condensed_wght_shift_desc">Adjusts thickness specifically for condensed UI text</string>
+
+    <string name="omf_cat_serif">New York Serif Axes</string>
+    <string name="omf_serif_wght_shift_title">Serif weight offset</string>
+    <string name="omf_serif_wght_shift_desc">Makes New York serif text lighter (-) or bolder (+) in reading apps &amp; browsers</string>
+    <string name="omf_serif_opsz_title">Serif optical size (opsz)</string>
+    <string name="omf_serif_opsz_desc">Lower values give sturdy reading strokes; higher values give sharper magazine-style contrast</string>
+    <string name="omf_serif_grad_title">Serif grade (GRAD)</string>
+    <string name="omf_serif_grad_desc">Subtle ink-weight boost (0.00 to 1.00) without changing word wrapping</string>
+
+    <string name="omf_cat_mono">SF Mono Axes</string>
+    <string name="omf_mono_wght_shift_title">Monospace weight offset</string>
+    <string name="omf_mono_wght_shift_desc">Adjusts stroke thickness of SF Mono in code &amp; terminal views</string>
+    <string name="omf_mono_yaxs_title">Monospace vertical axis (YAXS)</string>
+    <string name="omf_mono_yaxs_desc">Adjusts vertical stroke proportion &amp; crispness of SF Mono glyphs (324 = OMF default)</string>
+
+    <string name="omf_cat_otl">OpenType Layout Features (OTL)</string>
+    <string name="omf_otl_cv03_title">Serifed capital J (cv03)</string>
+    <string name="omf_otl_cv03_summary">Add top crossbar serif to uppercase J</string>
+    <string name="omf_otl_cv05_title">Serifed capital I (cv05)</string>
+    <string name="omf_otl_cv05_summary">Add serifs to uppercase I to distinguish from lowercase l</string>
+    <string name="omf_otl_cv06_title">Tailed lowercase l (cv06)</string>
+    <string name="omf_otl_cv06_summary">Add curved tail to lowercase l</string>
+    <string name="omf_otl_cv08_title">Slashed zero (cv08)</string>
+    <string name="omf_otl_cv08_summary">Render digit 0 with a diagonal slash</string>
+    <string name="omf_otl_cv12_title">Serifed one (cv12)</string>
+    <string name="omf_otl_cv12_summary">Add base serif to digit 1</string>
+    <string name="omf_otl_ss01_title">Straight-sided 6 &amp; 9 (ss01)</string>
+    <string name="omf_otl_ss01_summary">Use straight stems on digits 6 and 9</string>
+    <string name="omf_otl_ss02_title">Open four (ss02)</string>
+    <string name="omf_otl_ss02_summary">Use open-top glyph for digit 4</string>
+    <string name="omf_otl_ss06_title">High legibility (ss06)</string>
+    <string name="omf_otl_ss06_summary">Enable SF Pro high-legibility alternate glyphs</string>
+    <string name="omf_otl_ss07_title">One-storey a (ss07)</string>
+    <string name="omf_otl_ss07_summary">Use single-storey geometric lowercase a</string>
+    <string name="omf_otl_tnum_title">Tabular figures (tnum)</string>
+    <string name="omf_otl_tnum_summary">Use fixed-width digits for aligned numbers and clocks</string>
 </resources>

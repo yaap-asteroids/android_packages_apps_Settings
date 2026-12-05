@@ -114,6 +114,12 @@
             android:persistent="false"
             android:title="@string/accessibility_text_reading_options_title"
             settings:controller="com.android.settings.accessibility.TextReadingFragmentForDisplaySettingsController"/>
+
+        <Preference
+            android:key="omf_fonts"
+            android:title="@string/omf_fonts_title"
+            android:summary="@string/omf_fonts_summary"
+            android:fragment="com.android.settings.display.fonts.OhMyFontSettingsFragment"/>
     </PreferenceCategory>
 
     <PreferenceCategory

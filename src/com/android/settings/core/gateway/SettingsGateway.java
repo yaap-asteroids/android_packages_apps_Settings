@@ -230,6 +230,7 @@ import com.android.settings.shortcut.CreateShortcut;
 import com.android.settings.sound.MediaControlsSettings;
 import com.android.settings.supervision.SupervisionDashboardFragment;
 import com.android.settings.support.SupportDashboardActivity;
+import com.android.settings.display.fonts.OhMyFontSettingsFragment;
 import com.android.settings.system.QuickSettingsFragment;
 import com.android.settings.system.ResetDashboardFragment;
 import com.android.settings.system.ShadePanelsFragment;
@@ -488,6 +489,7 @@ public class SettingsGateway {
         SecurityTimelineFragment.class.getName(),
         StatusBarSettings.class.getName(),
         QuickSettingsFragment.class.getName(),
+        OhMyFontSettingsFragment.class.getName(),
     };
 
     public static final String[] SETTINGS_FOR_RESTRICTED = {
